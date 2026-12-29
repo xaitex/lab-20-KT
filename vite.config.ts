@@ -1,6 +1,8 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vitest/config';
+import { contentSecurityPolicy } from './csp-plugin.js';
 import { htmlPartials, renderBlockingModule } from './html-partials.js';
+import { API_BASE_URL } from './src/config.js';
 
 export default defineConfig({
   // Сайт живе в підкаталозі /lab-20-KT/: відносні адреси працюють з будь-якого каталогу
@@ -8,6 +10,7 @@ export default defineConfig({
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
     renderBlockingModule('details.html', 'details-module'),
+    contentSecurityPolicy(new URL(API_BASE_URL).origin),
   ],
   build: {
     rolldownOptions: {
@@ -25,7 +28,7 @@ export default defineConfig({
     environment: 'jsdom',
     pool: 'vmThreads', // одне середовище jsdom на потік, а не на кожен файл
     coverage: {
-      include: ['src/**/*.ts', 'html-partials.ts'],
+      include: ['src/**/*.ts', 'html-partials.ts', 'csp-plugin.ts'],
       exclude: ['src/types/**'],
       reporter: [['text', { skipFull: false }], 'html'],
       thresholds: {

@@ -46,7 +46,7 @@ export default defineConfig(
   },
   {
     // код, що виконується в Node.js: projectService знаходить лише tsconfig.json, тому конфігурацію вказано явно
-    files: ['vite.config.ts', 'html-partials.ts', 'tests/node/**/*.ts'],
+    files: ['vite.config.ts', 'html-partials.ts', 'csp-plugin.ts', 'tests/node/**/*.ts'],
     languageOptions: {
       globals: globals.node,
       parserOptions: {
