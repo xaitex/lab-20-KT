@@ -1,0 +1,7 @@
+media/technique.mp4
+node_modules/
+# результат збирання й звіт покриття: їх створюють npm run build і npm run coverage
+dist/
+coverage/
+# робочі дані json-server: змінюються під час роботи, початкові - в api/db.seed.json
+api/db.json

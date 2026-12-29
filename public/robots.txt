@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xaitex.github.io/lab-20-KT/sitemap.xml

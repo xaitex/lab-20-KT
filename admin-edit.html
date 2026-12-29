@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- include: theme-script.html -->
+    <title>Редагування вправи – Силовий Атлет</title>
+    <meta
+      name="description"
+      content="Форма редагування й видалення вправи в каталозі силових вправ."
+    />
+    <link rel="canonical" href="https://xaitex.github.io/lab-20-KT/admin-edit.html" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/admin-edit-page.ts"></script>
+  </head>
+  <body class="layout">
+    <a class="skip-link" href="#main-content">Перейти до змісту</a>
+
+    <!-- include: site-header.html -->
+
+    <main id="main-content" class="page page--dynamic" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+          <li class="breadcrumbs__item" aria-current="page" id="edit-crumb">Редагування вправи</li>
+        </ol>
+      </nav>
+
+      <h1 id="edit-heading">Редагування вправи</h1>
+      <p id="edit-intro">
+        Форма заповнюється даними вправи за параметром <code>id</code> в адресі. «Скасувати зміни»
+        повертає саме ці значення. На сервер надсилаються лише змінені поля.
+      </p>
+
+      <div
+        class="error-summary"
+        id="exercise-edit-form-errors"
+        tabindex="-1"
+        role="region"
+        aria-labelledby="exercise-edit-form-errors-title"
+        hidden
+      >
+        <h2 class="error-summary__title" id="exercise-edit-form-errors-title">У формі є помилки</h2>
+        <ul class="error-summary__list"></ul>
+      </div>
+
+      <p class="details__status" id="admin-status" role="status"></p>
+
+      <noscript>
+        <p>Форма заповнюється засобами JavaScript. Увімкніть JavaScript у браузері.</p>
+      </noscript>
+
+      <!-- Прихована, доки немає даних вправи: атрибут у розмітці, тож підвал не стрибає -->
+      <form class="form" id="exercise-edit-form" action="admin-edit.html" method="get" hidden>
+        <input type="hidden" id="edit-id" name="id" value="" />
+
+        <fieldset class="form__group">
+          <legend class="form__legend">Основні дані</legend>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-title">Назва вправи (обов'язкове)</label>
+              <input
+                class="form__control"
+                type="text"
+                id="edit-title"
+                name="title"
+                required
+                minlength="3"
+                maxlength="80"
+                aria-describedby="edit-title-hint edit-title-error"
+              />
+            </p>
+            <p class="form__hint" id="edit-title-hint">Від 3 до 80 символів.</p>
+            <p class="form__error" id="edit-title-error"></p>
+          </div>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-code">Код вправи (обов'язкове)</label>
+              <input
+                class="form__control"
+                type="text"
+                id="edit-code"
+                name="code"
+                required
+                pattern="[A-Z]{2}-[0-9]{3}"
+                maxlength="6"
+                data-pattern-message="Дві великі латинські літери, дефіс і три цифри, наприклад SQ-001"
+                aria-describedby="edit-code-hint edit-code-error"
+              />
+            </p>
+            <p class="form__hint" id="edit-code-hint">
+              Формат: дві великі латинські літери, дефіс і три цифри, наприклад SQ-001.
+            </p>
+            <p class="form__error" id="edit-code-error"></p>
+          </div>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-category">Група м'язів (обов'язкове)</label>
+              <select
+                class="form__control"
+                id="edit-category"
+                aria-describedby="edit-category-error"
+                name="category"
+                required
+              >
+                <option value="">Оберіть групу м'язів</option>
+                <option value="legs">Ноги та сідниці</option>
+                <option value="chest">Грудні м'язи</option>
+                <option value="back">М'язи спини</option>
+                <option value="shoulders">Плечовий пояс</option>
+                <option value="core">Кор та стабілізатори</option>
+                <option value="arms">Руки (біцепс і трицепс)</option>
+              </select>
+            </p>
+            <p class="form__error" id="edit-category-error"></p>
+          </div>
+
+          <fieldset
+            class="form__group form__group--choices"
+            id="edit-difficulty"
+            data-required-message="Оберіть рівень складності"
+            aria-describedby="edit-difficulty-error"
+          >
+            <legend class="form__legend">Рівень складності (обов'язкове)</legend>
+            <div class="level-switch">
+              <label class="level-switch__option"
+                ><input
+                  class="level-switch__input"
+                  type="radio"
+                  id="edit-difficulty-beginner"
+                  name="difficulty"
+                  value="beginner"
+                  required
+                />
+                Початковий</label
+              >
+              <label class="level-switch__option"
+                ><input
+                  class="level-switch__input"
+                  type="radio"
+                  id="edit-difficulty-intermediate"
+                  name="difficulty"
+                  value="intermediate"
+                />
+                Середній</label
+              >
+              <label class="level-switch__option"
+                ><input
+                  class="level-switch__input"
+                  type="radio"
+                  id="edit-difficulty-advanced"
+                  name="difficulty"
+                  value="advanced"
+                />
+                Високий</label
+              >
+            </div>
+            <p class="form__error" id="edit-difficulty-error"></p>
+          </fieldset>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-sets">Кількість підходів (обов'язкове)</label>
+              <input
+                class="form__control"
+                type="number"
+                id="edit-sets"
+                name="sets"
+                required
+                min="1"
+                max="10"
+                step="1"
+                inputmode="numeric"
+                aria-describedby="edit-sets-hint edit-sets-error"
+              />
+            </p>
+            <p class="form__hint" id="edit-sets-hint">
+              Ціле число від 1 до 10, наприклад 5 для схеми 5 × 5.
+            </p>
+            <p class="form__error" id="edit-sets-error"></p>
+          </div>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-reps"
+                >Обсяг повторень за тренування (обов'язкове)</label
+              >
+              <input
+                class="form__control"
+                type="number"
+                id="edit-reps"
+                name="reps"
+                required
+                min="1"
+                max="100"
+                step="1"
+                inputmode="numeric"
+                aria-describedby="edit-reps-hint edit-reps-error"
+              />
+            </p>
+            <p class="form__hint" id="edit-reps-hint">
+              Ціле число від 1 до 100: підходи × повторення, наприклад 5 × 5 = 25. Має ділитися на
+              кількість підходів.
+            </p>
+            <p class="form__error" id="edit-reps-error"></p>
+          </div>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-date"
+                >Дата затвердження в програмі (обов'язкове)</label
+              >
+              <input
+                class="form__control"
+                type="date"
+                id="edit-date"
+                name="addedAt"
+                required
+                min="2024-01-01"
+                max="2027-12-31"
+                aria-describedby="edit-date-hint edit-date-error"
+              />
+            </p>
+            <p class="form__hint" id="edit-date-hint">Дата від 01.01.2024 до 31.12.2027.</p>
+            <p class="form__error" id="edit-date-error"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend">Опис і тип вправи</legend>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="edit-image">Нове зображення</label>
+              <input
+                class="form__control"
+                type="file"
+                id="edit-image"
+                name="image"
+                accept="image/avif,image/webp,image/jpeg,image/png"
+                aria-describedby="edit-image-hint edit-image-error"
+              />
+            </p>
+            <p class="form__hint" id="edit-image-hint">
+              Значення поля файлу не можна заповнити наперед. Навчальний сервер не приймає файлів,
+              тому вправа зберігає поточне зображення. Формати: AVIF, WebP, JPEG або PNG.
+            </p>
+            <p class="form__error" id="edit-image-error"></p>
+          </div>
+
+          <!-- Для рівня «Високий» опис обов'язковий, і поле з'являється само; для решти його відкриває кнопка (description-requirement.ts) -->
+          <button
+            class="button button--secondary form__open"
+            type="button"
+            id="edit-description-open"
+          >
+            Додати опис техніки (необов'язково)
+          </button>
+          <div class="form__field" id="edit-description-field" hidden>
+            <p class="form__row">
+              <label class="form__label" for="edit-description">Опис техніки</label>
+              <textarea
+                class="form__control"
+                id="edit-description"
+                name="description"
+                rows="5"
+                cols="60"
+                minlength="20"
+                maxlength="1000"
+                data-required-message="Для рівня «Високий» опис техніки обов'язковий"
+                aria-describedby="edit-description-hint edit-description-error"
+              ></textarea>
+            </p>
+            <p class="form__hint" id="edit-description-hint">
+              Від 20 до 1000 символів. Для рівня «Високий» обов'язкове і довше за 50 символів.
+            </p>
+            <p class="form__error" id="edit-description-error"></p>
+          </div>
+
+          <p class="form__row form__row--check">
+            <input
+              class="form__check"
+              type="checkbox"
+              id="edit-is-base"
+              name="isBase"
+              value="true"
+            />
+            <label class="form__choice" for="edit-is-base">Базова змагальна вправа</label>
+          </p>
+        </fieldset>
+
+        <p class="form__actions">
+          <button class="button button--primary" type="submit">Зберегти зміни</button>
+          <button class="button button--secondary" type="reset">Скасувати зміни</button>
+          <button class="button button--danger" type="button" id="delete-button">
+            Видалити вправу
+          </button>
+        </p>
+
+        <p class="save-status" id="form-status" role="status"></p>
+      </form>
+
+      <div class="edit-missing" id="edit-not-found" tabindex="-1" hidden>
+        <p class="details__message" id="edit-not-found-text"></p>
+        <p>
+          <a href="index.html">Перейти до каталогу вправ</a> або
+          <a href="admin.html">повернутися до адміністрування й обрати вправу</a>
+        </p>
+      </div>
+
+      <dialog
+        class="dialog"
+        id="delete-dialog"
+        aria-labelledby="delete-title"
+        aria-describedby="delete-text"
+      >
+        <form method="dialog">
+          <h2 class="dialog__title" id="delete-title">Видалити вправу?</h2>
+          <p id="delete-text">
+            Вправу «<strong id="delete-name"></strong>» буде видалено разом з коментарями до неї. Цю
+            дію не можна скасувати.
+          </p>
+          <p class="form__actions">
+            <button class="button button--secondary" type="submit" value="cancel">Скасувати</button>
+            <button class="button button--danger" type="submit" value="confirm">Видалити</button>
+          </p>
+        </form>
+      </dialog>
+
+      <p class="back-link" id="edit-back" hidden>
+        <a href="admin.html">&larr; Повернутися до адміністрування</a>
+      </p>
+    </main>
+
+    <!-- include: site-footer.html -->
+  </body>
+</html>

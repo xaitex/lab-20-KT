@@ -1,0 +1,8 @@
+# Створюють інструменти
+dist
+coverage
+package-lock.json
+api/db.json
+
+# Звіти й нотатки попередніх робіт
+docs

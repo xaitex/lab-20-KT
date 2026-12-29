@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- include: theme-script.html -->
+    <title>Вправа з каталогу – Силовий Атлет</title>
+    <meta
+      name="description"
+      content="Силова вправа з каталогу «Силовий Атлет»: техніка виконання, характеристики та програма підходів за рівнями підготовки."
+    />
+    <!-- Канонічну адресу додає updatePageMeta: вона містить id вправи, якого в статичному HTML немає.
+       og:url не вказано навмисно: без id адреса вела б на «Позицію не знайдено» -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Силовий Атлет" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content="Вправа з каталогу «Силовий Атлет»" />
+    <meta
+      property="og:description"
+      content="Техніка виконання, характеристики та програма підходів за рівнями підготовки."
+    />
+    <meta property="og:image" content="https://xaitex.github.io/lab-20-KT/images/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ряди гантелей у залі й напис «Силовий Атлет»" />
+    <!-- blocking="render": після переходу з каталогу перший кадр чекає цей модуль, інакше анімація почалася б
+       без зображення (ЛР18). Якщо сторінку відкрито напряму, атрибут знімає скрипт на початку body -->
+    <script type="module" src="/src/details-page.ts" id="details-module" blocking="render"></script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/feedback.ts"></script>
+  </head>
+  <body class="layout">
+    <!-- На початку body, а не в head: Vite ставить зібраний модуль останнім у head -->
+    <script>
+      if (!document.referrer.startsWith(location.origin)) {
+        document.getElementById('details-module').removeAttribute('blocking');
+      }
+    </script>
+    <a class="skip-link" href="#main-content">Перейти до змісту</a>
+
+    <!-- include: site-header.html -->
+
+    <main id="main-content" class="page page--text page--details page--dynamic" tabindex="-1">
+      <div class="details__main">
+        <p class="form-status" id="notice" role="status"></p>
+        <p class="back-link"><a href="index.html">&larr; Назад до каталогу вправ</a></p>
+
+        <nav class="breadcrumbs" aria-label="Хлібні крихти">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a href="index.html">Каталог вправ</a></li>
+            <li class="breadcrumbs__item" id="bc-category" hidden>
+              <a href="index.html#catalog-section">Група м'язів</a>
+            </li>
+            <li class="breadcrumbs__item" id="bc-current" aria-current="page">Вправа</li>
+          </ol>
+        </nav>
+
+        <noscript>
+          <p>
+            Сторінка вправи формується засобами JavaScript. Увімкніть JavaScript у браузері або
+            поверніться до <a href="index.html">каталогу вправ</a>.
+          </p>
+        </noscript>
+
+        <!-- Заголовок і вступ є в HTML до виконання скриптів; назву вправи підставляє renderDetailsPage -->
+        <h1 class="details__title" id="details-title" tabindex="-1">
+          Вправа з каталогу «Силовий Атлет»
+        </h1>
+        <p class="details__lead">
+          Техніка виконання, характеристики й програма підходів за рівнями підготовки.
+        </p>
+
+        <p class="details__status" id="details-status" role="status"></p>
+
+        <div class="details__content" id="details-content"></div>
+
+        <div class="details__error" id="details-error" role="alert" hidden>
+          <p id="details-error-text"></p>
+          <button class="button button--primary" type="button" id="details-retry">
+            Спробувати ще раз
+          </button>
+          <p class="back-link"><a href="index.html">&larr; Перейти до каталогу вправ</a></p>
+        </div>
+
+        <template id="details-template">
+          <nav class="toc" aria-label="На цій сторінці">
+            <p class="toc__title"><strong>На цій сторінці:</strong></p>
+            <ul class="toc__list">
+              <li><a href="#description">Опис та біомеханіка</a></li>
+              <li><a href="#characteristics">Характеристики вправи</a></li>
+              <li><a href="#program-comparison">Програма за рівнями складності</a></li>
+              <li><a href="#feedback">Відгук і запис на тренування</a></li>
+            </ul>
+          </nav>
+
+          <section id="description" class="details__description">
+            <h2>Опис та біомеханіка виконання</h2>
+          </section>
+
+          <section id="characteristics" class="details__chars">
+            <h2>Характеристики вправи</h2>
+            <div class="overview">
+              <figure class="hero overview__media">
+                <picture>
+                  <source
+                    media="(width >= 40rem)"
+                    type="image/webp"
+                    width="960"
+                    height="640"
+                    sizes="(width >= 72rem) 26.25rem, (width >= 64rem) calc(50vw - 9.5rem), (width >= 44rem) calc(50vw - 1.5rem), calc(100vw - 2rem)"
+                  />
+                  <source type="image/webp" width="640" height="640" sizes="calc(100vw - 2rem)" />
+                  <img src="" alt="" width="640" height="640" fetchpriority="high" />
+                </picture>
+                <figcaption></figcaption>
+              </figure>
+              <dl class="def-list overview__info">
+                <dt class="def-list__term">Код вправи</dt>
+                <dd class="def-list__desc" data-field="code"></dd>
+
+                <dt class="def-list__term">Категорія (цільова група м'язів)</dt>
+                <dd class="def-list__desc" data-field="category"></dd>
+
+                <dt class="def-list__term">Рівень технічної складності</dt>
+                <dd class="def-list__desc" data-field="difficulty"></dd>
+
+                <dt class="def-list__term">Базовий тренувальний обсяг</dt>
+                <dd class="def-list__desc"><data data-field="reps" value=""></data></dd>
+
+                <dt class="def-list__term">Дата затвердження методики в каталозі</dt>
+                <dd class="def-list__desc"><time data-field="addedAt" datetime=""></time></dd>
+
+                <dt class="def-list__term">Статус (ознака змагальної бази)</dt>
+                <dd class="def-list__desc"><data data-field="isBase" value=""></data></dd>
+
+                <dt class="def-list__term">Доступність у програмі</dt>
+                <dd class="def-list__desc" data-field="available"></dd>
+
+                <dt class="def-list__term">Необхідне обладнання</dt>
+                <dd class="def-list__desc" data-field="equipment"></dd>
+              </dl>
+            </div>
+          </section>
+
+          <section id="program-comparison">
+            <h2>Програма за рівнями складності</h2>
+            <p>Розподіл тренувального навантаження залежно від стажу підготовки атлета.</p>
+            <div class="table-scroll" role="region" aria-labelledby="table-caption" tabindex="0">
+              <table class="data-table program-table">
+                <caption id="table-caption" class="data-table__caption"></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Рівень складності (стаж)</th>
+                    <th scope="col" class="data-table__num">Кількість робочих підходів</th>
+                    <th scope="col" class="data-table__num">Кількість повторень у підході</th>
+                    <th scope="col" class="data-table__num">Робоча інтенсивність (% від 1RM)</th>
+                    <th scope="col">Відпочинок між підходами</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </template>
+
+        <template id="not-found-template">
+          <p class="details__message"></p>
+          <p class="back-link"><a href="index.html">&larr; Перейти до каталогу вправ</a></p>
+        </template>
+
+        <section id="my-marks" class="my-marks" aria-labelledby="my-marks-title" hidden>
+          <h2 id="my-marks-title">Мої позначки</h2>
+          <button class="card__action" type="button" id="favorite-button" aria-pressed="false">
+            У вибране
+          </button>
+          <form class="my-marks__form" id="record-form">
+            <label class="form__label" for="record-input"
+              >Особистий рекорд, повторень за підхід</label
+            >
+            <input
+              class="form__control"
+              type="number"
+              id="record-input"
+              name="record"
+              required
+              min="1"
+              step="1"
+              aria-describedby="record-error"
+            />
+            <button class="button button--primary" type="submit">Зберегти</button>
+            <button class="button button--secondary" type="button" id="record-remove" hidden>
+              Вилучити рекорд
+            </button>
+            <p class="form__error" id="record-error"></p>
+          </form>
+          <p class="form-status" id="record-status" role="status"></p>
+        </section>
+
+        <section id="comments" class="comments" aria-labelledby="comments-title" hidden>
+          <h2 id="comments-title">Коментарі атлетів</h2>
+          <p class="comments__status" id="comments-status"></p>
+          <ul class="comments__list" id="comments-list"></ul>
+        </section>
+      </div>
+
+      <section id="related" class="related" aria-labelledby="related-title" hidden>
+        <h2 id="related-title">Ті самі м'язи на іншому рівні складності</h2>
+        <p class="related__status" id="related-status"></p>
+        <ul class="catalog__list related__list" id="related-list"></ul>
+      </section>
+
+      <template id="card-template">
+        <li class="catalog__item">
+          <article class="card">
+            <img class="card__image" src="" alt="" />
+            <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
+            <div class="card__badges">
+              <p class="card__category">
+                <strong class="visually-hidden">Категорія (група м'язів):</strong>
+                <span class="card__value"></span>
+              </p>
+              <p class="card__type">
+                <strong class="visually-hidden">Тип вправи:</strong> <data value=""></data>
+              </p>
+              <p class="card__status"></p>
+            </div>
+            <div class="card__more">
+              <p class="card__desc" hidden>
+                <strong>Опис техніки:</strong> <span class="card__value"></span>
+              </p>
+            </div>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime=""></time></p>
+            <p class="card__record" hidden></p>
+            <div class="card__footer">
+              <p class="card__reps">
+                <strong>Рекомендований обсяг:</strong> <data value=""></data>
+              </p>
+              <p class="card__level">
+                <strong>Рівень складності:</strong> <span class="card__value"></span>
+              </p>
+              <div class="card__actions">
+                <a class="card__details" href="details.html"
+                  >Детальніше<span class="visually-hidden">
+                    про вправу «<span class="card__sr-title"></span>»</span
+                  ></a
+                >
+                <button
+                  class="card__action"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране<span class="visually-hidden"
+                    >: <span class="card__sr-title"></span
+                  ></span>
+                </button>
+                <button
+                  class="card__action"
+                  type="button"
+                  data-action="toggle-description"
+                  aria-expanded="false"
+                  aria-controls=""
+                >
+                  <span class="card__action-label">Показати опис</span
+                  ><span class="visually-hidden">: <span class="card__sr-title"></span></span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+      </template>
+
+      <!-- Прихована в розмітці, а не скриптом: інакше форму видно до його виконання, і підвал стрибає -->
+      <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
+        <h2 id="feedback-title">Відгук і запис на тренування</h2>
+        <p>Оцініть вправу та оберіть зручний час тренування з тренером.</p>
+
+        <p class="form-status" id="feedback-status" aria-live="polite"></p>
+
+        <div
+          class="error-summary"
+          id="feedback-form-errors"
+          tabindex="-1"
+          role="region"
+          aria-labelledby="feedback-form-errors-title"
+          hidden
+        >
+          <h3 class="error-summary__title" id="feedback-form-errors-title">У формі є помилки</h3>
+          <ul class="error-summary__list"></ul>
+        </div>
+
+        <form class="form" id="feedback-form" action="details.html" method="get">
+          <input type="hidden" id="feedback-exercise-id" name="exerciseId" value="" />
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Контактні дані</legend>
+
+            <div class="form__field">
+              <p class="form__row">
+                <label class="form__label" for="fb-name">Ім'я (обов'язкове)</label>
+                <input
+                  class="form__control"
+                  type="text"
+                  id="fb-name"
+                  aria-describedby="fb-name-error"
+                  name="name"
+                  required
+                  minlength="2"
+                  maxlength="60"
+                  autocomplete="name"
+                />
+              </p>
+              <p class="form__error" id="fb-name-error"></p>
+            </div>
+
+            <div class="form__field">
+              <p class="form__row">
+                <label class="form__label" for="fb-email">Електронна пошта (обов'язкове)</label>
+                <input
+                  class="form__control"
+                  type="email"
+                  id="fb-email"
+                  aria-describedby="fb-email-error"
+                  name="email"
+                  required
+                  maxlength="100"
+                  autocomplete="email"
+                />
+              </p>
+              <p class="form__error" id="fb-email-error"></p>
+            </div>
+
+            <div class="form__field">
+              <p class="form__row">
+                <label class="form__label" for="fb-phone">Телефон</label>
+                <input
+                  class="form__control"
+                  type="tel"
+                  id="fb-phone"
+                  name="phone"
+                  pattern="\+380[0-9]{9}"
+                  maxlength="13"
+                  autocomplete="tel"
+                  data-pattern-message="Номер у форматі +380 і 9 цифр без пробілів, наприклад +380501112233"
+                  aria-describedby="fb-phone-hint fb-phone-error"
+                />
+              </p>
+              <p class="form__hint" id="fb-phone-hint">
+                Необов'язкове. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.
+              </p>
+              <p class="form__error" id="fb-phone-error"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Запис на тренування</legend>
+
+            <div class="form__field">
+              <p class="form__row">
+                <label class="form__label" for="fb-training-date"
+                  >Дата тренування (обов'язкове)</label
+                >
+                <input
+                  class="form__control"
+                  type="date"
+                  id="fb-training-date"
+                  name="trainingDate"
+                  required
+                  min="2026-12-07"
+                  max="2027-06-30"
+                  aria-describedby="fb-training-date-hint fb-training-date-error"
+                />
+              </p>
+              <p class="form__hint" id="fb-training-date-hint">
+                З 07.12.2026 до 30.06.2027, не раніше сьогодні.
+              </p>
+              <p class="form__error" id="fb-training-date-error"></p>
+            </div>
+
+            <div class="form__field">
+              <p class="form__row">
+                <label class="form__label" for="fb-training-time">Час початку (обов'язкове)</label>
+                <input
+                  class="form__control"
+                  type="time"
+                  id="fb-training-time"
+                  name="trainingTime"
+                  required
+                  step="1800"
+                  aria-describedby="fb-training-time-hint fb-training-time-error"
+                />
+              </p>
+              <p class="form__hint" id="fb-training-time-hint">
+                Зал працює з 08:00 до 21:00, початок кожні 30 хвилин (наприклад, 18:00 або 18:30).
+                Для сьогоднішньої дати - час, що ще не минув.
+              </p>
+              <p class="form__error" id="fb-training-time-error"></p>
+            </div>
+          </fieldset>
+
+          <fieldset
+            class="form__group form__group--choices"
+            id="fb-rating"
+            data-required-message="Оберіть оцінку вправи від 1 до 5"
+            aria-describedby="fb-rating-error"
+          >
+            <legend class="form__legend">Оцінка вправи (обов'язкове)</legend>
+            <p class="form__row form__row--check">
+              <label class="form__choice"
+                ><input
+                  class="form__check"
+                  type="radio"
+                  id="fb-rating-1"
+                  name="rating"
+                  value="1"
+                  required
+                />
+                1 — дуже погано</label
+              >
+            </p>
+            <p class="form__row form__row--check">
+              <label class="form__choice"
+                ><input class="form__check" type="radio" id="fb-rating-2" name="rating" value="2" />
+                2</label
+              >
+            </p>
+            <p class="form__row form__row--check">
+              <label class="form__choice"
+                ><input class="form__check" type="radio" id="fb-rating-3" name="rating" value="3" />
+                3</label
+              >
+            </p>
+            <p class="form__row form__row--check">
+              <label class="form__choice"
+                ><input class="form__check" type="radio" id="fb-rating-4" name="rating" value="4" />
+                4</label
+              >
+            </p>
+            <p class="form__row form__row--check">
+              <label class="form__choice"
+                ><input class="form__check" type="radio" id="fb-rating-5" name="rating" value="5" />
+                5 — чудово</label
+              >
+            </p>
+            <p class="form__error" id="fb-rating-error"></p>
+          </fieldset>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="fb-rpe">Відчуте навантаження (RPE)</label>
+              <input
+                class="form__range"
+                type="range"
+                id="fb-rpe"
+                name="rpe"
+                min="1"
+                max="10"
+                step="1"
+                value="7"
+                aria-describedby="fb-rpe-hint"
+              />
+            </p>
+            <p class="form__hint" id="fb-rpe-hint">
+              Від 1 (дуже легко) до 10 (максимальне зусилля). Повзунок завжди передає число.
+            </p>
+          </div>
+
+          <div class="form__field">
+            <p class="form__row">
+              <label class="form__label" for="fb-comment">Коментар</label>
+              <textarea
+                class="form__control"
+                id="fb-comment"
+                name="comment"
+                rows="4"
+                cols="60"
+                minlength="10"
+                maxlength="500"
+                aria-describedby="fb-comment-hint fb-comment-error"
+              ></textarea>
+            </p>
+            <p class="form__hint" id="fb-comment-hint">
+              Необов'язкове. Якщо пишете коментар, залиште від 10 до 500 символів.
+            </p>
+            <p class="form__error" id="fb-comment-error"></p>
+          </div>
+
+          <div class="form__field form__field--check">
+            <p class="form__row form__row--check">
+              <input
+                class="form__check"
+                type="checkbox"
+                id="fb-consent"
+                aria-describedby="fb-consent-error"
+                name="consent"
+                value="yes"
+                required
+                data-required-message="Без згоди з правилами публікації ми не можемо показати ваш відгук на сторінці вправи"
+              />
+              <label class="form__choice" for="fb-consent"
+                >Погоджуюся з правилами публікації відгуку (обов'язкове)</label
+              >
+            </p>
+            <p class="form__error" id="fb-consent-error"></p>
+          </div>
+
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Надіслати відгук</button>
+          </p>
+        </form>
+      </section>
+
+      <p class="back-link" id="back-bottom" hidden>
+        <a href="index.html">&larr; Повернутися до повного каталогу вправ</a>
+      </p>
+    </main>
+
+    <!-- include: site-footer.html -->
+  </body>
+</html>

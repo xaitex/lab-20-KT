@@ -1,0 +1,10 @@
+<script>
+  // Звичайний скрипт, а не модуль: він виконується до першого кадру, тож обрана тема не «блимає».
+  // Ключ і допустимі значення - ті самі, що в src/storage.ts
+  try {
+    const theme = localStorage.getItem('strength-athlete:theme:v1');
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.dataset.theme = theme;
+    }
+  } catch {}
+</script>
