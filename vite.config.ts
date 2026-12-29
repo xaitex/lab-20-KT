@@ -7,7 +7,7 @@ import { API_BASE_URL } from './src/config.js';
 export default defineConfig({
   // Каталог сайту на GitHub Pages. Адреса повна, а не './': сторінку 404 сервер віддає за адресою
   // будь-якої глибини, і відносні шляхи до стилів і скриптів там вели б не туди
-  base: './',
+  base: '/lab-20-KT/',
   appType: 'mpa', // кілька сторінок: на невідому адресу - 404, а не index.html
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
