@@ -1,5 +1,6 @@
 // Таблиця вправ на сторінці адміністрування
 import { buildDetailsUrl, categoryLabel, formatNumber } from './format.js';
+import { setSafeHref } from './safe-url.js';
 import type { Exercise } from './types/exercise.js';
 
 function createCell(content: string | Node, className = ''): HTMLTableCellElement {
@@ -13,14 +14,16 @@ function createCell(content: string | Node, className = ''): HTMLTableCellElemen
 
 // Назва вправи в прихованому тексті: без неї програма екранного доступу читала б
 // однакові посилання «Редагувати»
-function createLink(text: string, href: string, title: string): HTMLAnchorElement {
+function createLink(text: string, href: string, title: string): DocumentFragment {
   const link = document.createElement('a');
-  link.href = href;
   const hint = document.createElement('span');
   hint.className = 'visually-hidden';
   hint.textContent = ` «${title}»`;
   link.append(text, hint);
-  return link;
+  const fragment = document.createDocumentFragment();
+  fragment.append(link);
+  setSafeHref(link, href);
+  return fragment;
 }
 
 function createRow(item: Exercise): HTMLTableRowElement {

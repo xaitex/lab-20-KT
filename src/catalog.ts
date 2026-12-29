@@ -84,9 +84,11 @@ export function renderCatalog(
   list.replaceChildren(
     ...items.map((item, index) => {
       const card = createCard(item, template, index, index < FIRST_ROW_CARDS);
-      requireElement('.card__link', HTMLAnchorElement, card).replaceChildren(
-        ...createHighlightedText(item.title, query),
-      );
+      // посилання немає, якщо адреса вправи не пройшла перевірку (safe-url.ts)
+      const title =
+        card.querySelector('.card__link') ??
+        requireElement('.card__title', HTMLHeadingElement, card);
+      title.replaceChildren(...createHighlightedText(item.title, query));
       const kept = shown.get(`exercise-${item.id}`);
       if (kept === undefined) {
         return card;

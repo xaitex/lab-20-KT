@@ -2,6 +2,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl, categoryLabel, formatDate, formatReps, levelLabel } from './format.js';
 import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
 import { setTransitionName } from './motion.js';
+import { setSafeHref } from './safe-url.js';
 import type { Exercise } from './types/exercise.js';
 
 // Картки з'являються одна за одною (--stagger-step у main.css). Далі восьмої затримка не росте:
@@ -34,8 +35,8 @@ export function createCard(
   card.dataset.available = String(item.available);
 
   const link = requireElement('.card__link', HTMLAnchorElement, card);
-  link.href = detailsUrl;
   link.textContent = item.title;
+  setSafeHref(link, detailsUrl);
 
   const image = requireElement('.card__image', HTMLImageElement, card);
   // srcset і sizes - до src: інакше браузер почав би завантажувати запасний файл, не знаючи переліку.
@@ -85,10 +86,10 @@ export function createCard(
   level.classList.add(`card__level--${item.difficulty}`);
   requireElement('.card__value', HTMLSpanElement, level).textContent = levelLabel(item.difficulty);
 
-  requireElement('.card__details', HTMLAnchorElement, card).href = detailsUrl;
   for (const hint of card.querySelectorAll('.card__sr-title')) {
     hint.textContent = item.title;
   }
+  setSafeHref(requireElement('.card__details', HTMLAnchorElement, card), detailsUrl);
 
   return listItem;
 }

@@ -3,6 +3,7 @@
 // зображенні тоді ще немає. Тому сторінка, яку залишають, запам'ятовує показане зображення,
 // а сторінка деталей малює його одразу, на час завантаження
 import { setTransitionName } from './motion.js';
+import { toSafeUrl } from './safe-url.js';
 import { getStorage, readItem, writeItem } from './storage.js';
 
 const keyOf = (id: string): string => `strength-athlete:image:${id}`;
@@ -21,10 +22,11 @@ export function rememberImage({ activation }: PageSwapEvent): void {
   }
 }
 
-// Зображення з картки або null (сторінку відкрито напряму чи сховище недоступне).
+// Зображення з картки або null (сторінку відкрито напряму, сховище недоступне чи в ньому не адреса).
 // alt порожній: про завантаження повідомляє статус, а опис матиме головне зображення
 export function createPreview(id: string): HTMLImageElement | null {
-  const src = readItem(getStorage('sessionStorage'), keyOf(id));
+  const stored = readItem(getStorage('sessionStorage'), keyOf(id));
+  const src = stored === null ? null : toSafeUrl(stored, document.baseURI);
   if (src === null) {
     return null;
   }

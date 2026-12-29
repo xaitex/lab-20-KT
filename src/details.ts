@@ -16,6 +16,7 @@ import {
 import { buildImagePath, buildSrcset, SQUARE_WIDTHS, WIDE_WIDTHS } from './images.js';
 import { setTransitionName } from './motion.js';
 import { buildPageTitle, preventIndexing, PROJECT_NAME, updatePageMeta } from './page-meta.js';
+import { setSafeHref } from './safe-url.js';
 import { buildExerciseJsonLd, renderJsonLd } from './structured-data.js';
 import type { Exercise, ProgramLevel } from './types/exercise.js';
 
@@ -193,8 +194,8 @@ export function renderBreadcrumbs(
   }
   current.textContent = item.title;
   const link = requireElement('a', HTMLAnchorElement, category);
-  link.href = `index.html?${new URLSearchParams({ category: item.category })}`;
   link.textContent = categoryLabel(item.category);
+  setSafeHref(link, `index.html?${new URLSearchParams({ category: item.category })}`);
   category.hidden = false;
 }
 

@@ -17,6 +17,11 @@ describe('createPreview', () => {
     expect(image?.alt).toBe('');
   });
 
+  it('небезпечну адресу зі сховища не використовує', () => {
+    sessionStorage.setItem('strength-athlete:image:e1', 'data:image/svg+xml,<svg/>');
+    expect(createPreview('e1')).toBeNull();
+  });
+
   it('сторінку відкрито напряму - зображення немає', () => {
     expect(createPreview('e1')).toBeNull();
   });
