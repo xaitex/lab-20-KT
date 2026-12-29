@@ -13,9 +13,12 @@ export function readPartial(directory: string, name: string): string {
 }
 
 // Посилання на поточну сторінку. Застосовується лише до фрагментів: у вмісті сторінки
-// таке саме посилання (наприклад, у шаблоні картки) позначати не можна
+// таке саме посилання (наприклад, у шаблоні картки) позначати не можна.
+// Адреси у фрагментах починаються з %BASE_URL%, бо на сторінці 404 відносні не працюють (ЛР20).
+// Саме значення підставляє Vite після цього модуля
 export function markCurrentPage(html: string, page: string): string {
-  return html.replaceAll(`href="${page}"`, `href="${page}" aria-current="page"`);
+  const href = `href="%BASE_URL%${page}"`;
+  return html.replaceAll(href, `${href} aria-current="page"`);
 }
 
 // load передається параметром: модуль розширення читає файл, а тест - об'єкт.

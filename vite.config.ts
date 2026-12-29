@@ -5,8 +5,10 @@ import { htmlPartials, renderBlockingModule } from './html-partials.js';
 import { API_BASE_URL } from './src/config.js';
 
 export default defineConfig({
-  // Сайт живе в підкаталозі /lab-20-KT/: відносні адреси працюють з будь-якого каталогу
-  base: './',
+  // Каталог сайту на GitHub Pages. Адреса повна, а не './': сторінку 404 сервер віддає за адресою
+  // будь-якої глибини, і відносні шляхи до стилів і скриптів там вели б не туди
+  base: '/lab-20-KT/',
+  appType: 'mpa', // кілька сторінок: на невідому адресу - 404, а не index.html
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
     renderBlockingModule('details.html', 'details-module'),
@@ -21,6 +23,7 @@ export default defineConfig({
         about: 'about.html',
         admin: 'admin.html',
         adminEdit: 'admin-edit.html',
+        notFound: '404.html',
       },
     },
   },

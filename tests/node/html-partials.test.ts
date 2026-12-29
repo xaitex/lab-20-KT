@@ -9,9 +9,12 @@ import {
   markCurrentPage,
   readPartial,
 } from '../../html-partials.js';
+import { SITE_URL } from '../../src/config.js';
+import config from '../../vite.config.js';
 
 const PARTIALS: Record<string, string> = {
-  'site-header.html': '<nav><a href="index.html">Каталог</a><a href="about.html">Про</a></nav>',
+  'site-header.html':
+    '<nav><a href="%BASE_URL%index.html">Каталог</a><a href="%BASE_URL%about.html">Про</a></nav>',
   'site-footer.html': '<footer>2026</footer>',
 };
 
@@ -27,7 +30,7 @@ describe('includePartials', () => {
   it('підставляє фрагмент і позначає поточну сторінку', () => {
     const html = '<body><!-- include: site-header.html --></body>';
     expect(includePartials(html, 'index.html', load)).toBe(
-      '<body><nav><a href="index.html" aria-current="page">Каталог</a><a href="about.html">Про</a></nav></body>',
+      '<body><nav><a href="%BASE_URL%index.html" aria-current="page">Каталог</a><a href="%BASE_URL%about.html">Про</a></nav></body>',
     );
   });
 
@@ -64,14 +67,15 @@ describe('includePartials', () => {
 
 describe('markCurrentPage', () => {
   it('позначає лише посилання на поточну сторінку', () => {
-    const html = '<a href="about.html">Про</a><a href="index.html">Каталог</a>';
+    const html = '<a href="%BASE_URL%about.html">Про</a><a href="%BASE_URL%index.html">Каталог</a>';
     expect(markCurrentPage(html, 'about.html')).toBe(
-      '<a href="about.html" aria-current="page">Про</a><a href="index.html">Каталог</a>',
+      '<a href="%BASE_URL%about.html" aria-current="page">Про</a><a href="%BASE_URL%index.html">Каталог</a>',
     );
   });
 
   it('не плутає сторінки зі схожими іменами й адреси з параметрами', () => {
-    const html = '<a href="admin-edit.html">1</a><a href="admin.html?id=1">2</a>';
+    const html =
+      '<a href="%BASE_URL%admin-edit.html">1</a><a href="%BASE_URL%admin.html?id=1">2</a>';
     expect(markCurrentPage(html, 'admin.html')).toBe(html);
   });
 });
@@ -109,6 +113,22 @@ describe('фрагменти проєкту', () => {
       readPartial(directory, name),
     );
     expect(html.split('aria-current="page"')).toHaveLength(count + 1);
+  });
+
+  // сторінку 404 видно за адресою будь-якої глибини, відносне посилання звідти нікуди не веде
+  it.each(['site-header.html', 'site-footer.html'])('у %s немає відносних адрес', (name) => {
+    const addresses = Array.from(
+      readPartial(directory, name).matchAll(/(?:href|action|src)="([^"]*)"/g),
+      ([, address]) => address,
+    );
+    expect(addresses.length).toBeGreaterThan(0);
+    for (const address of addresses) {
+      expect(address).toMatch(/^(?:%BASE_URL%|https:|mailto:)/);
+    }
+  });
+
+  it('базова адреса збірки збігається з адресою сайту', () => {
+    expect(config.base).toBe(new URL(SITE_URL).pathname);
   });
 });
 

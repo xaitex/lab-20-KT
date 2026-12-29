@@ -14,8 +14,8 @@
   </button>
   <nav id="main-nav" class="site-nav" popover aria-label="Основна навігація">
     <ul class="site-nav__list">
-      <li><a class="site-nav__link" href="index.html">Каталог вправ</a></li>
-      <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+      <li><a class="site-nav__link" href="%BASE_URL%index.html">Каталог вправ</a></li>
+      <li><a class="site-nav__link" href="%BASE_URL%about.html">Про проєкт</a></li>
     </ul>
   </nav>
   <p class="site-header__favorites" id="favorites-counter" aria-live="polite">
@@ -36,7 +36,7 @@
       >
     </div>
   </fieldset>
-  <form class="site-header__search search" action="index.html" method="get" role="search">
+  <form class="site-header__search search" action="%BASE_URL%index.html" method="get" role="search">
     <label class="search__label" for="site-search">Пошук вправи</label>
     <input
       class="search__input form__control"
