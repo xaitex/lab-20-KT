@@ -22,7 +22,27 @@ export default defineConfig(
       '@typescript-eslint/consistent-type-imports': 'error',
       eqeqeq: 'error',
       'no-console': ['warn', { allow: ['error', 'warn'] }],
+      // рядок не стає ні кодом, ні розміткою (ЛР20). Рядок у setTimeout і new Function
+      // забороняє no-implied-eval з набору strictTypeChecked
+      'no-eval': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'AssignmentExpression > MemberExpression.left[property.name=/^(innerHTML|outerHTML)$/]',
+          message: 'Використовуйте textContent або створення елементів.',
+        },
+        {
+          selector: 'CallExpression[callee.property.name=/^(insertAdjacentHTML|write|writeln)$/]',
+          message: 'Вставлення HTML з рядка заборонено.',
+        },
+      ],
     },
+  },
+  {
+    // тест може підготувати сталу розмітку через innerHTML: це не вивід даних
+    files: ['tests/**/*.ts'],
+    rules: { 'no-restricted-syntax': 'off' },
   },
   {
     // код, що виконується в Node.js: projectService знаходить лише tsconfig.json, тому конфігурацію вказано явно

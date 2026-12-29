@@ -1,7 +1,7 @@
 import { normalize } from './collection.js';
 
 // Повертає масив із рядків і елемента <mark> для replaceChildren: рядки стають текстовими
-// вузлами, тож жоден фрагмент назви не розбирається як розмітка (на відміну від innerHTML)
+// вузлами, тож жоден фрагмент назви не розбирається як розмітка
 export function createHighlightedText(text: string, query: string): (string | HTMLElement)[] {
   const needle = normalize(query);
   const index = text.toLocaleLowerCase('uk-UA').indexOf(needle);
